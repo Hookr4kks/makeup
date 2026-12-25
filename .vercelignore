@@ -1,0 +1,14 @@
+# Arquivos e pastas que o Vercel NÃO deve publicar
+_apagar
+views
+config
+node_modules
+public/pages
+app.js
+package.json
+package-lock.json
+.env
+.env.example
+.gitignore
+firestore.rules
+README.md
