@@ -1,0 +1,12 @@
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu do painel">
+  <div class="admin-sidebar__brand">Vivian <span>Siqueira</span></div>
+
+  <nav class="admin-sidebar__nav">
+    <a class="admin-sidebar__link<%= activeNav === 'dashboard' ? ' is-active' : '' %>" href="/admin/dashboard">Dashboard</a>
+    <a class="admin-sidebar__link<%= activeNav === 'agenda' ? ' is-active' : '' %>" href="/admin/agenda">Agenda</a>
+    <a class="admin-sidebar__link<%= activeNav === 'services-admin' ? ' is-active' : '' %>" href="/admin/servicos">Serviços</a>
+    <a class="admin-sidebar__link<%= activeNav === 'clients' ? ' is-active' : '' %>" href="/admin/clientes">Clientes</a>
+    <a class="admin-sidebar__link<%= activeNav === 'financial' ? ' is-active' : '' %>" href="/admin/financeiro">Financeiro</a>
+    <a class="admin-sidebar__link<%= activeNav === 'settings' ? ' is-active' : '' %>" href="/admin/configuracoes">Configurações</a>
+  </nav>
+</aside>

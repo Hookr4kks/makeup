@@ -1,0 +1,114 @@
+<section class="page-intro">
+  <p class="eyebrow">Agendamento</p>
+  <h1>Agende seu horário</h1>
+  <p>Escolha o serviço, o dia e o horário. A Vivian confirma a sua reserva em seguida.</p>
+</section>
+
+<section class="booking">
+  <ol class="booking-steps" aria-label="Etapas do agendamento">
+    <li class="booking-steps__item is-current" data-step-indicator><span>1</span> Serviço</li>
+    <li class="booking-steps__item" data-step-indicator><span>2</span> Dia e horário</li>
+    <li class="booking-steps__item" data-step-indicator><span>3</span> Seus dados</li>
+    <li class="booking-steps__item" data-step-indicator><span>4</span> Resumo</li>
+  </ol>
+
+  <form class="booking-form" data-booking-form novalidate
+        data-prefill-name="<%= prefill.name %>"
+        data-prefill-email="<%= prefill.email %>">
+
+    <fieldset class="booking-step" data-step="1">
+      <legend class="booking-step__title">Qual serviço você deseja?</legend>
+
+      <% if (services.length) { %>
+        <div class="service-options">
+          <% services.forEach(function (service) { %>
+            <label class="service-option">
+              <input type="radio" name="serviceId" value="<%= service.id %>"
+                     data-name="<%= service.name %>"
+                     data-price="<%= service.priceLabel %>"
+                     data-duration="<%= service.durationLabel %>">
+              <span class="service-option__body">
+                <strong><%= service.name %></strong>
+                <span><%= service.description %></span>
+                <small><%= service.durationLabel %> · <%= service.priceLabel %></small>
+              </span>
+            </label>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p class="empty-state">Nenhum serviço disponível para agendamento no momento.</p>
+      <% } %>
+
+      <p class="form-error" data-error hidden></p>
+      <div class="booking-nav">
+        <span></span>
+        <button type="button" class="btn btn--solid" data-next>Continuar</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="booking-step" data-step="2" hidden>
+      <legend class="booking-step__title">Escolha o dia e o horário</legend>
+
+      <label class="field">
+        <span class="field__label">Data</span>
+        <input class="field__input" type="date" name="date"
+               min="<%= minDate %>" max="<%= maxDate %>">
+      </label>
+
+      <div class="slots" data-slots aria-live="polite">
+        <p class="slots__hint">Selecione uma data para ver os horários livres.</p>
+      </div>
+      <input type="hidden" name="time" value="">
+
+      <p class="form-error" data-error hidden></p>
+      <div class="booking-nav">
+        <button type="button" class="btn btn--ghost" data-prev>Voltar</button>
+        <button type="button" class="btn btn--solid" data-next>Continuar</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="booking-step" data-step="3" hidden>
+      <legend class="booking-step__title">Seus dados</legend>
+
+      <label class="field">
+        <span class="field__label">Nome completo</span>
+        <input class="field__input" type="text" name="clientName" autocomplete="name" maxlength="80">
+      </label>
+
+      <label class="field">
+        <span class="field__label">Telefone com DDD</span>
+        <input class="field__input" type="tel" name="clientPhone" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000">
+      </label>
+
+      <label class="field">
+        <span class="field__label">E-mail (opcional)</span>
+        <input class="field__input" type="email" name="clientEmail" autocomplete="email">
+      </label>
+
+      <label class="field">
+        <span class="field__label">Observações (opcional)</span>
+        <textarea class="field__input field__input--textarea" name="notes" rows="3" maxlength="500" placeholder="Ex.: tipo de pele, alergias, referência de make"></textarea>
+      </label>
+
+      <p class="form-error" data-error hidden></p>
+      <div class="booking-nav">
+        <button type="button" class="btn btn--ghost" data-prev>Voltar</button>
+        <button type="button" class="btn btn--solid" data-next>Revisar</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="booking-step" data-step="4" hidden>
+      <legend class="booking-step__title">Confira o resumo</legend>
+
+      <dl class="booking-summary" data-summary></dl>
+
+      <p class="booking-note">Seu horário fica reservado assim que você confirmar. A Vivian pode entrar em contato para ajustes.</p>
+
+      <p class="form-error" data-error hidden></p>
+      <div class="booking-nav">
+        <button type="button" class="btn btn--ghost" data-prev>Voltar</button>
+        <button type="button" class="btn btn--solid" data-submit>Confirmar agendamento</button>
+      </div>
+    </fieldset>
+  </form>
+</section>

@@ -1,0 +1,12 @@
+/* Serviços (painel administrativo) */
+
+.services-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.services-admin__intro {
+  margin: 0;
+  color: var(--color-muted);
+}

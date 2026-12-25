@@ -1,0 +1,12 @@
+<div class="financial">
+  <section class="stat-grid" aria-label="Resumo financeiro">
+    <%- include('../components/statistic-card', { label: 'Previsto no período', value: '—', hint: 'Valores previstos' }) %>
+    <%- include('../components/statistic-card', { label: 'Recebido no período', value: '—', hint: 'Valores efetivamente recebidos' }) %>
+    <%- include('../components/statistic-card', { label: 'Pendente', value: '—', hint: 'Valores a receber' }) %>
+  </section>
+
+  <section class="panel">
+    <h2>Histórico financeiro</h2>
+    <p class="empty-state">Os pagamentos e sinais registrados aparecerão aqui.</p>
+  </section>
+</div>

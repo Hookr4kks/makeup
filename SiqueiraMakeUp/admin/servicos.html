@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços | Painel Vivian Siqueira</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('vs-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img class="brand__logo" src="../public/assets/images/logo.png" alt="" aria-hidden="true">
+      <span><span class="brand__name">Vivian Siqueira</span><span class="brand__role">Painel</span></span>
+    </a>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Início</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="servicos.html" class="is-active" aria-current="page">Serviços</a>
+      <button class="btn btn--ghost btn--small" type="button" data-logout data-home="../index.html">Sair</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p class="status-text" data-admin-status aria-live="polite">Verificando acesso...</p>
+
+    <section data-admin-area hidden>
+      <div class="date-bar">
+        <h1 class="date-bar__title">Serviços</h1>
+      </div>
+      <div class="two-cols">
+        <section class="panel">
+          <h2>Seus serviços</h2>
+          <div class="appt-list" data-service-list></div>
+        </section>
+
+        <section class="panel">
+          <h2 data-form-title>Novo serviço</h2>
+          <form data-service-form novalidate>
+            <label class="field">
+              <span class="field__label">Nome</span>
+              <input class="field__input" type="text" name="name" maxlength="80" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Descrição</span>
+              <textarea class="field__input" name="description" maxlength="300"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Duração (minutos)</span>
+              <input class="field__input" type="number" name="durationMinutes" min="5" max="480" step="5" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Preço (R$)</span>
+              <input class="field__input" type="text" inputmode="decimal" name="price" placeholder="250,00" required>
+            </label>
+            <label class="field" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+              <input type="checkbox" name="active" checked>
+              <span>Disponível para agendamento</span>
+            </label>
+            <p class="form-error" data-form-error role="alert"></p>
+            <div class="actions" style="justify-content: flex-start;">
+              <button class="btn btn--solid" type="submit" data-save>Salvar</button>
+              <button class="btn btn--ghost" type="button" data-cancel hidden>Cancelar edição</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Vivian Siqueira</strong>
+    <p>© <span data-year></span> Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="module" src="../js/pages/admin-servicos.js"></script>
+</body>
+</html>

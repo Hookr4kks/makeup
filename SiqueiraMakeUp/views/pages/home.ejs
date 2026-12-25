@@ -1,0 +1,52 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Maquiagem profissional</p>
+    <h1 class="hero__title">Sua melhor versão, <em>com delicadeza</em></h1>
+    <p class="hero__text">Apresentação da profissional em breve.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/agendamento">Agendar horário</a>
+      <a class="btn btn--ghost" href="/servicos">Ver serviços</a>
+    </div>
+  </div>
+
+  <div class="hero__media" role="img" aria-label="Fotografia de destaque">
+    <span>Fotografia de destaque</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section__header">
+      <h2>Serviços em destaque</h2>
+      <a href="/servicos">Ver todos</a>
+    </header>
+
+    <div class="grid-cards">
+      <% featuredServices.filter(function (service) { return service.active; }).forEach(function (service) { %>
+        <%- include('../components/service-card', { service: service }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section__header">
+      <h2>Trabalhos</h2>
+    </header>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-grid__item">Fotografia em breve</div>
+      <div class="portfolio-grid__item">Fotografia em breve</div>
+      <div class="portfolio-grid__item">Fotografia em breve</div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="container">
+    <h2>Pronta para o seu próximo momento?</h2>
+    <p>Escolha o horário que combina com você.</p>
+    <a class="btn btn--primary" href="/agendamento">Agendar horário</a>
+  </div>
+</section>

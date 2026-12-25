@@ -1,0 +1,17 @@
+<article class="service-card<%= service.active ? '' : ' is-inactive' %>">
+  <% if (service.isDemo) { %>
+    <span class="service-card__badge">Exemplo</span>
+  <% } %>
+  <h3 class="service-card__name"><%= service.name %></h3>
+  <p class="service-card__description"><%= service.description %></p>
+  <dl class="service-card__meta">
+    <div>
+      <dt>Duração</dt>
+      <dd><%= service.durationLabel %></dd>
+    </div>
+    <div>
+      <dt>Valor</dt>
+      <dd><%= service.priceLabel %></dd>
+    </div>
+  </dl>
+</article>
