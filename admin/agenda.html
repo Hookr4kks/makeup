@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | Vivian Siqueira Maquiadora</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('vs-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Vinho usado para o dia selecionado. Mesma família do --brand do site, em tom mais fechado. */
+    :root { --wine: #7a2e2e; }
+    :root[data-theme="dark"] { --wine: #8f3b3b; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --wine: #8f3b3b; }
+    }
+
+    .agenda-page { padding-block: 1.5rem 2rem; max-width: 1320px; }
+
+    /* Barra superior do calendário */
+    .cal-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin-bottom: 1.25rem;
+    }
+    .cal-toolbar__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .cal-title { margin: 0 0.5rem; font-size: 2.2rem; color: var(--brand); }
+
+    /* Layout: calendário à esquerda, dia selecionado à direita (empilha no celular) */
+    .cal-layout { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 900px) {
+      .cal-layout { grid-template-columns: minmax(0, 1fr) 420px; align-items: start; }
+    }
+
+    .cal__weekdays, .cal__grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+    }
+    .cal__weekdays {
+      margin-bottom: 6px; text-align: center; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    }
+
+    .cal__day {
+      display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+      min-height: 128px; padding: 0.65rem; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface); color: var(--ink);
+      font: inherit; text-align: left; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cal__day:hover { border-color: var(--accent); }
+    .cal__day.is-outside { opacity: 0.45; }
+    .cal__day.is-today { border-color: var(--accent); }
+    .cal__day.is-today .cal__num { color: var(--brand); font-weight: 700; }
+    .cal__day.is-selected { background: var(--wine); border-color: var(--wine); color: #fbf7f1; }
+    .cal__day.is-selected .cal__num,
+    .cal__day.is-selected .cal__more { color: #fbf7f1; }
+
+    .cal__num { font-size: 1.05rem; font-weight: 600; color: var(--muted); }
+
+    .cal__chips { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .cal__chip {
+      display: block; padding: 2px 6px; border-radius: 6px;
+      border-left: 3px solid var(--accent); background: var(--bege); color: var(--ink);
+      font-size: 0.8rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cal__chip--evento { border-left-color: var(--brand); }
+    .cal__chip--confirmado { border-left-color: #5f8a4c; }
+    .cal__chip--concluido { border-left-color: var(--muted); }
+    .cal__chip--cancelado { border-left-color: var(--muted); opacity: 0.55; text-decoration: line-through; }
+    .cal__more { font-size: 0.78rem; color: var(--muted); }
+    .cal__day.is-selected .cal__chip { background: rgba(251, 247, 241, 0.16); color: #fbf7f1; }
+
+    /* Pontinhos: só aparecem no celular, no lugar dos textos */
+    .cal__dots { display: none; justify-content: center; gap: 3px; }
+    .cal__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .cal__dot--evento { background: var(--brand); }
+    .cal__dot--confirmado { background: #5f8a4c; }
+    .cal__dot--concluido, .cal__dot--cancelado { background: var(--muted); }
+    .cal__day.is-selected .cal__dot { background: #fbf7f1; }
+
+    @media (max-width: 640px) {
+      .cal__day { min-height: 58px; padding: 0.35rem; }
+      .cal__chips, .cal__more { display: none; }
+      .cal__dots { display: flex; }
+      .cal-title { font-size: 1.4rem; }
+    }
+
+    /* Painel do dia */
+    .day-panel { padding: 1.25rem; }
+    .day-panel h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+    .day-panel .appt { grid-template-columns: 1fr; width: 100%; }
+    .day-panel .appt__time { flex-direction: row; align-items: baseline; gap: 0.5rem; }
+    .day-panel .appt__time span { margin-top: 0; }
+    .day-panel .appt__actions { justify-content: flex-start; flex-wrap: wrap; }
+    .day-panel .appt__actions .btn { flex: 1 1 auto; min-width: 0; }
+    .day-item {
+      display: grid; gap: 0.25rem; margin-bottom: 0.6rem; padding: 0.85rem;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+    }
+    .day-item__head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .day-item__time { font-family: var(--display); font-size: 1.1rem; color: var(--brand); }
+    .day-item h3 { margin: 0; font-size: 1.1rem; }
+    .day-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Diálogo de novo evento */
+    .evt-dialog {
+      width: min(440px, calc(100vw - 2rem)); padding: 1.5rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+    }
+    .evt-dialog::backdrop { background: rgba(62, 42, 30, 0.35); }
+    .evt-form { display: grid; gap: 0.9rem; }
+    .evt-form h2 { font-size: 1.6rem; margin: 0; }
+    .evt-form__times { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .evt-form textarea.field__input { min-height: 72px; }
+    .evt-form__actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img class="brand__logo" src="../public/assets/images/logo.png" alt="" aria-hidden="true">
+      <span><span class="brand__name">Vivian Siqueira</span><span class="brand__role">Painel</span></span>
+    </a>
+    <nav class="admin-nav">
+      <a href="dashboard.html">Início</a>
+      <a href="agenda.html" class="is-active" aria-current="page">Agenda</a>
+      <a href="servicos.html">Serviços</a>
+      <button class="btn btn--ghost btn--small" type="button" data-logout data-home="../index.html">Sair</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <main class="container agenda-page">
+    <p class="status-text" data-admin-status aria-live="polite">Verificando acesso...</p>
+
+    <section data-admin-area hidden>
+      <div class="cal-toolbar">
+        <div class="cal-toolbar__nav">
+          <button class="btn btn--ghost btn--small" type="button" data-prev-month aria-label="Mês anterior">‹</button>
+          <h1 class="cal-title" data-month-title></h1>
+          <button class="btn btn--ghost btn--small" type="button" data-next-month aria-label="Próximo mês">›</button>
+          <button class="btn btn--ghost btn--small" type="button" data-today>Hoje</button>
+        </div>
+        <button class="btn btn--solid btn--small" type="button" data-new-event>+ Novo evento</button>
+      </div>
+
+      <div class="cal-layout">
+        <div class="cal">
+          <div class="cal__weekdays" aria-hidden="true">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="cal__grid" data-cal-grid></div>
+        </div>
+
+        <aside class="panel day-panel" aria-label="Compromissos do dia">
+          <h2 data-day-title></h2>
+          <div class="appt-list" data-day-list></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="evt-dialog" data-event-dialog>
+    <form class="evt-form" data-event-form>
+      <h2>Novo evento</h2>
+
+      <label class="field">
+        <span class="field__label">Título</span>
+        <input class="field__input" type="text" name="title" maxlength="80" required>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Data</span>
+        <input class="field__input" type="date" name="date" required>
+      </label>
+
+      <div class="evt-form__times">
+        <label class="field">
+          <span class="field__label">Início</span>
+          <input class="field__input" type="time" name="startTime" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Fim</span>
+          <input class="field__input" type="time" name="endTime" required>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Observações</span>
+        <textarea class="field__input" name="notes" maxlength="300"></textarea>
+      </label>
+
+      <p class="form-error" data-event-error aria-live="polite"></p>
+
+      <div class="evt-form__actions">
+        <button class="btn btn--ghost btn--small" type="button" data-event-cancel>Cancelar</button>
+        <button class="btn btn--solid btn--small" type="submit" data-event-save>Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <strong>Vivian Siqueira</strong>
+    <p>© <span data-year></span> Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="module" src="../js/pages/admin-agenda.js"></script>
+</body>
+</html>

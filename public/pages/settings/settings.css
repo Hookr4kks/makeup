@@ -1,0 +1,13 @@
+/* Configurações (painel administrativo) */
+
+.settings__list {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .settings__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

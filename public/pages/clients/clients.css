@@ -1,0 +1,12 @@
+/* Clientes (painel administrativo) */
+
+.clients {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.clients__intro {
+  margin: 0;
+  color: var(--color-muted);
+}

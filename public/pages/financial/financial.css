@@ -1,0 +1,7 @@
+/* Financeiro (painel administrativo) */
+
+.financial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
